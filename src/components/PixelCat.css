@@ -1,0 +1,56 @@
+.pixel-cat {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 120px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pixel-cat:active {
+  cursor: grabbing;
+}
+
+.pixel-cat__canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(0 6px 0 rgba(42, 34, 28, 0.18));
+  transition: transform 180ms ease;
+}
+
+.pixel-cat.is-hovered .pixel-cat__canvas {
+  transform: translateY(-4px) scale(1.04);
+}
+
+.pixel-cat__hint {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 6px;
+  border: 2px solid #2a221c;
+  background: #fff6e8;
+  color: #2a221c;
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 8px;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: hint-pop 180ms ease;
+}
+
+@keyframes hint-pop {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}

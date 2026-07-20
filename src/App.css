@@ -1,0 +1,84 @@
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.app-shell.is-desktop {
+  min-height: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: visible;
+}
+
+.desk-scene {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(255, 214, 160, 0.45), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 85% 80%, rgba(91, 184, 168, 0.28), transparent 50%),
+    linear-gradient(165deg, #3d5a54 0%, #2f453f 42%, #1f2e2a 100%);
+}
+
+.desk-scene__glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 70% 75%,
+    rgba(255, 246, 232, 0.12),
+    transparent 35%
+  );
+}
+
+.desk-scene__grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  background-image:
+    linear-gradient(rgba(255, 246, 232, 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 246, 232, 0.35) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+}
+
+.proto-note {
+  position: relative;
+  z-index: 1;
+  max-width: 360px;
+  margin: 48px 0 0 48px;
+  color: #fff6e8;
+}
+
+.proto-note__eyebrow {
+  margin: 0 0 8px;
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: #9fd6cb;
+}
+
+.proto-note h1 {
+  margin: 0 0 12px;
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 22px;
+  line-height: 1.4;
+  color: #fff6e8;
+}
+
+.proto-note p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 246, 232, 0.82);
+}
+
+@media (max-width: 720px) {
+  .proto-note {
+    margin: 24px 20px;
+    max-width: none;
+  }
+
+  .proto-note h1 {
+    font-size: 16px;
+  }
+}

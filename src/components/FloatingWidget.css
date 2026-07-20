@@ -1,0 +1,31 @@
+.floating-widget {
+  z-index: 20;
+  touch-action: none;
+}
+
+.floating-widget:not(.is-tauri) {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+}
+
+.floating-widget.is-tauri {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: stretch;
+}
+
+.floating-widget.is-tauri.mode-cat {
+  place-items: center;
+}
+
+.floating-widget.is-tauri.mode-panel {
+  place-items: stretch;
+}
+
+.floating-widget.mode-cat {
+  width: 112px;
+}
